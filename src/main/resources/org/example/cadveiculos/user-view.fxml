@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<VBox spacing="10" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.cadveiculos.UserController">
+    <padding>
+        <Insets bottom="10" left="10" right="10" top="10"/>
+    </padding>
+
+    <Label text="User - Vehicle Search"/>
+    <GridPane hgap="10" vgap="10">
+        <Label text="Model:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="modelField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="Brand:" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+        <TextField fx:id="brandField" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+        <Label text="Year:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="yearField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label text="Color:" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+        <TextField fx:id="colorField" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+        <Label text="Min Price:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="minPriceField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <Label text="Max Price:" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+        <TextField fx:id="maxPriceField" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+        <Label text="Max Mileage:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <TextField fx:id="maxMileageField" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+        <Label text="Status:" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+        <ComboBox fx:id="statusCombo" GridPane.columnIndex="3" GridPane.rowIndex="3"/>
+    </GridPane>
+    <HBox spacing="10">
+        <Button text="Search" onAction="#searchVehicles"/>
+        <Button text="Clear" onAction="#clearFilters"/>
+        <Button text="Logout" onAction="#logout"/>
+    </HBox>
+    <TableView fx:id="vehicleTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn text="ID" prefWidth="50">
+                <cellValueFactory><PropertyValueFactory property="id"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Model" prefWidth="100">
+                <cellValueFactory><PropertyValueFactory property="model"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Brand" prefWidth="100">
+                <cellValueFactory><PropertyValueFactory property="brand"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Year" prefWidth="70">
+                <cellValueFactory><PropertyValueFactory property="year"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Color" prefWidth="80">
+                <cellValueFactory><PropertyValueFactory property="color"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Price" prefWidth="80">
+                <cellValueFactory><PropertyValueFactory property="price"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Mileage" prefWidth="80">
+                <cellValueFactory><PropertyValueFactory property="mileage"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Status" prefWidth="100">
+                <cellValueFactory><PropertyValueFactory property="status"/></cellValueFactory>
+            </TableColumn>
+        </columns>
+    </TableView>
+</VBox>

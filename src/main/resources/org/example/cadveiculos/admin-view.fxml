@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<VBox spacing="10" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.cadveiculos.AdminController">
+    <padding>
+        <Insets bottom="10" left="10" right="10" top="10"/>
+    </padding>
+
+    <Label text="Admin - Vehicle Management"/>
+    <HBox spacing="10">
+        <Button text="Add Vehicle" onAction="#addVehicle"/>
+        <Button text="Edit Vehicle" onAction="#editVehicle"/>
+        <Button text="Delete Vehicle" onAction="#deleteVehicle"/>
+        <Button text="Logout" onAction="#logout"/>
+    </HBox>
+    <TableView fx:id="vehicleTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn text="ID" prefWidth="50">
+                <cellValueFactory><PropertyValueFactory property="id"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Model" prefWidth="100">
+                <cellValueFactory><PropertyValueFactory property="model"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Brand" prefWidth="100">
+                <cellValueFactory><PropertyValueFactory property="brand"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Year" prefWidth="70">
+                <cellValueFactory><PropertyValueFactory property="year"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Color" prefWidth="80">
+                <cellValueFactory><PropertyValueFactory property="color"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Price" prefWidth="80">
+                <cellValueFactory><PropertyValueFactory property="price"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Mileage" prefWidth="80">
+                <cellValueFactory><PropertyValueFactory property="mileage"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Status" prefWidth="100">
+                <cellValueFactory><PropertyValueFactory property="status"/></cellValueFactory>
+            </TableColumn>
+        </columns>
+    </TableView>
+</VBox>
