@@ -42,7 +42,7 @@ public class LoginController {
                 e.printStackTrace();
             }
         } else {
-            errorLabel.setText("Invalid username or password");
+            errorLabel.setText("Usuário ou senha inválidos!");
         }
     }
 }

@@ -60,7 +60,7 @@ public class UserController {
         statusCol.setCellValueFactory(new PropertyValueFactory<>("status"));
 
         vehicleTable.setItems(vehicleList);
-        statusCombo.getItems().addAll("", "disponível", "indisponível");
+        statusCombo.getItems().addAll("", "Disponivel", "Vendido");
         statusCombo.setValue("");
         loadAllVehicles();
     }

@@ -68,7 +68,7 @@ public class AdminController {
                 loadVehicles();
             }
         } else {
-            showAlert("Select a vehicle to edit.");
+            showAlert("Selecione um veículo para editar.");
         }
     }
 
@@ -76,14 +76,14 @@ public class AdminController {
     private void deleteVehicle() {
         Vehicle selected = vehicleTable.getSelectionModel().getSelectedItem();
         if (selected != null) {
-            Alert alert = new Alert(Alert.AlertType.CONFIRMATION, "Delete this vehicle?", ButtonType.YES, ButtonType.NO);
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION, "Deletar este veículo?", ButtonType.YES, ButtonType.NO);
             Optional<ButtonType> result = alert.showAndWait();
             if (result.isPresent() && result.get() == ButtonType.YES) {
                 vehicleDAO.deleteVehicle(selected.getId());
                 loadVehicles();
             }
         } else {
-            showAlert("Select a vehicle to delete.");
+            showAlert("Selecione um veículo para deletar.");
         }
     }
 
@@ -101,10 +101,10 @@ public class AdminController {
 
     private Vehicle showVehicleDialog(Vehicle vehicle) {
         Dialog<Vehicle> dialog = new Dialog<>();
-        dialog.setTitle(vehicle == null ? "Add Vehicle" : "Edit Vehicle");
-        dialog.setHeaderText(vehicle == null ? "Enter vehicle details" : "Edit vehicle details");
+        dialog.setTitle(vehicle == null ? "Adicionar" : "Editar");
+        dialog.setHeaderText(vehicle == null ? "Insira as informações" : "Edite as informações");
 
-        ButtonType saveButtonType = new ButtonType("Save", ButtonBar.ButtonData.OK_DONE);
+        ButtonType saveButtonType = new ButtonType("Salvar", ButtonBar.ButtonData.OK_DONE);
         dialog.getDialogPane().getButtonTypes().addAll(saveButtonType, ButtonType.CANCEL);
 
         TextField modelField = new TextField(vehicle != null ? vehicle.getModel() : "");
@@ -114,23 +114,23 @@ public class AdminController {
         TextField priceField = new TextField(vehicle != null ? String.valueOf(vehicle.getPrice()) : "");
         TextField mileageField = new TextField(vehicle != null ? String.valueOf(vehicle.getMileage()) : "");
         ComboBox<String> statusCombo = new ComboBox<>();
-        statusCombo.getItems().addAll("disponível", "indisponível");
+        statusCombo.getItems().addAll("disponível", "vendido");
         statusCombo.setValue(vehicle != null ? vehicle.getStatus() : "disponível");
 
         GridPane grid = new GridPane();
         grid.setHgap(10);
         grid.setVgap(10);
-        grid.add(new Label("Model:"), 0, 0);
+        grid.add(new Label("Modelo:"), 0, 0);
         grid.add(modelField, 1, 0);
-        grid.add(new Label("Brand:"), 0, 1);
+        grid.add(new Label("Marca:"), 0, 1);
         grid.add(brandField, 1, 1);
-        grid.add(new Label("Year:"), 0, 2);
+        grid.add(new Label("Ano:"), 0, 2);
         grid.add(yearField, 1, 2);
-        grid.add(new Label("Color:"), 0, 3);
+        grid.add(new Label("Cor:"), 0, 3);
         grid.add(colorField, 1, 3);
-        grid.add(new Label("Price:"), 0, 4);
+        grid.add(new Label("Preço:"), 0, 4);
         grid.add(priceField, 1, 4);
-        grid.add(new Label("Mileage:"), 0, 5);
+        grid.add(new Label("KM Rodados:"), 0, 5);
         grid.add(mileageField, 1, 5);
         grid.add(new Label("Status:"), 0, 6);
         grid.add(statusCombo, 1, 6);
@@ -150,7 +150,7 @@ public class AdminController {
                     String status = statusCombo.getValue();
                     return new Vehicle(id, model, brand, year, color, price, mileage, status);
                 } catch (NumberFormatException e) {
-                    showAlert("Invalid input. Please enter numbers for year, price, and mileage.");
+                    showAlert("Entrada inválida. Favor inserir números de ano, preço, e KM Rodados.");
                     return null;
                 }
             }
