@@ -12,3 +12,28 @@ Projeto desenvolvido em Java utilizando JavaFX e PostgreSQL.
 - Java
 - JavaFX
 - PostgreSQL
+
+Atualização (explicativo)
+
+## Banco de Dados
+
+O sistema utiliza PostgreSQL com a tabela:
+
+vehicle (
+  id,
+  marca,
+  modelo,
+  ano,
+  cor,
+  preco,
+  quilometragem,
+  status
+)
+
+## Perfis de acesso
+
+- Administrador:
+  - Pode cadastrar, editar e excluir veículos
+
+- Usuário:
+  - Pode apenas consultar veículos
